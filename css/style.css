@@ -1,0 +1,604 @@
+/* Importando as fontes: */
+@font-face {
+    font-family: "Inter Local";
+    src: url("../fonts/Inter-Regular.otf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Inter Local";
+    src: url("../fonts/Inter-Bold.otf");
+    font-weight: 700;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter Local", sans-serif;
+    color: white;
+    /* Fundo com background gradiente: */
+    background: radial-gradient(circle at top right, #3a1a05, #000 70%) fixed;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Seletor avançado: filho direto (>) */
+section > h2 {
+    margin: 0 0 48px;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+section {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 8vw 60px;
+    font-size: 16px;
+}
+
+
+/* Menu: */
+.menu {
+    position: fixed;
+    z-index: 100;
+    top: 16px;
+    left: 50%;
+    /* translate(): centraliza o menu */
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 50px;
+    /* RGBA: fundo transparente do menu */
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.menu a {
+    /* RGBA no texto */
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    /* TRANSITION no menu */
+    transition: color 0.3s, background 0.3s;
+}
+
+/* Seletor avançado: pseudo-classe :hover */
+.menu a:hover {
+    /* RGB: texto branco */
+    color: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Seletor de ID */
+#inicio {
+    position: relative;
+    overflow: hidden;
+    align-items: flex-start;
+    padding-left: 8vw;
+    /* Gradiente 2: banner/hero */
+    background:
+        linear-gradient(135deg, rgba(255, 106, 26, 0.25), rgba(0, 0, 0, 0) 60%),
+        url("../images/estrelas.svg"),
+        radial-gradient(circle at top right, #3a1a05, #000 70%);
+}
+
+.hero-texto {
+    max-width: 800px;
+    /* ANIMATION: texto do hero aparece suavemente */
+    animation: entrar 1s ease-out;
+}
+
+#inicio h1 {
+    margin: 0 0 24px;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 400;
+}
+
+/* Texto em ênfase: */
+#inicio h1 em {
+    font-family: Georgia, serif;
+    /* HEXADECIMAL */
+    color: #ff6a1a;
+}
+
+#inicio p {
+    margin: 0 0 32px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Bolinha decorativa do hero */
+.orb {
+    position: absolute;
+    right: 10vw;
+    top: 30%;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6a1a, #3a1a05);
+    opacity: 0.6;
+    /* [REQUISITO 7] ANIMATION: bolinha flutuando para sempre */
+    animation: flutuar 5s ease-in-out infinite alternate;
+}
+
+/* [REQUISITO 7] @KEYFRAMES */
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-40px) rotate(25deg);
+    }
+}
+
+
+/* ==========================================================
+   BOTÕES
+   ========================================================== */
+
+.botao {
+    display: inline-block;
+    margin: 4px;
+    padding: 16px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    color: #000;
+    /* [REQUISITO 3] Gradiente 3: botão */
+    background: linear-gradient(90deg, #ff6a1a, #ffb347);
+    /* [REQUISITO 6] TRANSITION no botão */
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.botao:hover {
+    /* [REQUISITO 5] translate() + scale() no botão */
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 106, 26, 0.4);
+}
+
+/* Botão com borda de vidro (secundário) */
+.botao-vidro {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    /* [REQUISITO 2] currentColor: a borda usa a mesma cor do texto */
+    border: 1px solid currentColor;
+}
+
+/* [REQUISITO 8] BORDER-IMAGE: botão especial com borda em gradiente
+   (border-image ignora o border-radius, por isso o botão é quadrado) */
+.botao-especial {
+    margin: 4px;
+    padding: 14px 26px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    background: transparent;
+    border: 4px solid;
+    border-image: linear-gradient(45deg, #ff6a1a, #ffb347, #ff6a1a) 1;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.botao-especial:hover {
+    background: rgba(255, 106, 26, 0.2);
+    transform: scale(1.05);
+}
+
+
+/* ==========================================================
+   SOBRE MIM
+   ========================================================== */
+
+.conteudo {
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* [REQUISITO 4] CSS COLUMNS: texto do "Sobre mim" em 2 colunas */
+.colunas {
+    column-count: 2;
+    column-gap: 48px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.colunas p {
+    margin: 0 0 16px;
+}
+
+
+/* ==========================================================
+   HABILIDADES (Tech Stack)
+   ========================================================== */
+
+.linha {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1000px;
+}
+
+.tech {
+    width: 82px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* [REQUISITO 6] TRANSITION nos cards de tecnologia */
+    transition: transform 0.25s, border-color 0.25s, background 0.25s, color 0.25s;
+}
+
+.tech img {
+    width: 36px;
+    height: 36px;
+    /* ícone todo branco */
+    filter: brightness(0) invert(1);
+    opacity: 0.55;
+    transition: opacity 0.25s;
+}
+
+.tech:hover {
+    /* [REQUISITO 5] SCALE */
+    transform: scale(1.15);
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 106, 26, 0.7);
+}
+
+/* No hover o ícone volta pra cor original */
+.tech:hover img {
+    filter: none;
+    opacity: 1;
+}
+
+/* Ícones escuros demais: continuam brancos no hover */
+.tech:hover img.branco {
+    filter: brightness(0) invert(1);
+}
+
+
+/* ==========================================================
+   PROJETOS
+   ========================================================== */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.card {
+    width: 240px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* [REQUISITO 6] TRANSITION nos cards de projetos */
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+}
+
+.card-corpo {
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.card p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* [REQUISITO 1] Seletores avançados: :nth-child(odd) e (even)
+   [REQUISITO 5] ROTATE + SCALE: cards ímpares giram para um lado, pares para o outro */
+.card:nth-child(odd):hover {
+    transform: rotate(-2deg) scale(1.04);
+    border-color: #ff6a1a;
+}
+
+.card:nth-child(even):hover {
+    transform: rotate(2deg) scale(1.04);
+    border-color: #ff6a1a;
+}
+
+/* [REQUISITO 8] BORDER-IMAGE: card especial (projeto em destaque) */
+.card-destaque {
+    border: 4px solid;
+    border-image: linear-gradient(45deg, #ff6a1a, #ffb347, #ff6a1a) 1;
+    border-radius: 0;
+}
+
+/* Etiquetas de tecnologia */
+.tag {
+    display: inline-block;
+    margin: 0 4px 6px 0;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 12px;
+    /* [REQUISITO 2] currentColor: a borda copia a cor do texto da etiqueta */
+    color: #ff6a1a;
+    border: 1px solid currentColor;
+}
+
+.link {
+    color: #ffb347;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* [REQUISITO 1] Seletor avançado: :not() */
+.link:not(:hover) {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   INTERESSES PESSOAIS
+   ========================================================== */
+
+.interesse {
+    width: 200px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* [REQUISITO 6] TRANSITION nos cards de interesses */
+    transition: transform 0.3s, background 0.3s;
+}
+
+.interesse:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.interesse h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.interesse p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ==========================================================
+   CONTATO E REDES
+   ========================================================== */
+
+.contato-texto {
+    max-width: 600px;
+    margin: 0 0 32px;
+    text-align: center;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+/* ==========================================================
+   RODAPÉ
+   ========================================================== */
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    /* [REQUISITO 3] Gradiente 4: rodapé */
+    background: linear-gradient(to top, #3a1a05, rgba(0, 0, 0, 0));
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE (celular)
+   ========================================================== */
+
+@media (max-width: 700px) {
+    .menu {
+        width: 92vw;
+    }
+
+    .menu a {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    section {
+        padding-top: 130px;
+    }
+
+    .colunas {
+        column-count: 1;
+    }
+
+    .orb {
+        display: none;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================
+   [REQUISITO 11] ESTILO PARA IMPRESSÃO (Paged Media)
+   ========================================================== */
+
+/* @page: formato A4 e margens da folha */
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+/* @media print: só vale na hora de imprimir / salvar em PDF */
+@media print {
+
+    /* Esconde menu, botão de imprimir, botões do hero e a bolinha animada */
+    .menu,
+    .botao-especial,
+    #inicio .botao,
+    .orb {
+        display: none;
+    }
+
+    /* Botões de contato viram links simples no papel */
+    .botao {
+        background: none;
+        color: #b34a0f;
+        padding: 4px 8px;
+        border: 1px solid #999;
+        border-radius: 0;
+    }
+
+    /* Desliga animações e transições */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Fundo branco e texto preto para economizar tinta e facilitar a leitura */
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    section {
+        min-height: auto;
+        padding: 10mm 0;
+        display: block;
+    }
+
+    #inicio,
+    footer {
+        background: none;
+    }
+
+    section > h2 {
+        text-align: left;
+        font-size: 22pt;
+        margin-bottom: 8mm;
+    }
+
+    #inicio h1 em {
+        color: #b34a0f;
+    }
+
+    /* Todos os textos em tons escuros */
+    #inicio p,
+    .colunas,
+    .contato-texto,
+    .card p,
+    .interesse p,
+    footer,
+    .tech {
+        color: #222;
+    }
+
+    /* Título não fica sozinho no fim da página */
+    section > h2 {
+        break-after: avoid;
+    }
+
+    /* Cards sem fundo transparente, com borda cinza, sem quebrar no meio da página */
+    .card,
+    .interesse,
+    .tech {
+        background: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+    }
+
+    /* Ícones coloridos e legíveis no papel branco */
+    .tech img {
+        filter: none;
+        opacity: 1;
+    }
+
+    .tag,
+    .link {
+        color: #b34a0f;
+    }
+
+    .card img {
+        max-height: 40mm;
+        object-fit: cover;
+    }
+
+    /* Mostra o endereço dos links no papel */
+    a[href^="http"]::after,
+    a[href^="mailto"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #555;
+    }
+}
